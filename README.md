@@ -10,8 +10,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.10%2B-00ff41?style=flat-square&logo=python&logoColor=white&labelColor=0d0d0d&color=00ff41">
   <img src="https://img.shields.io/badge/django-5.0%2B-00ff41?style=flat-square&logo=django&logoColor=white&labelColor=0d0d0d&color=00ff41">
-  <img src="https://img.shields.io/badge/license-MIT-00ff41?style=flat-square&labelColor=0d0d0d&color=00ff41">
-  <img src="https://img.shields.io/badge/status-active-00ff41?style=flat-square&labelColor=0d0d0d&color=00ff41">
+
 </p>
 
 ---
