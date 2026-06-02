@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[ pentest-guide ] - Terminal</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+
+<div class="terminal-wrapper">
+    <div class="terminal">
+        <div class="terminal-bar">
+            <span class="win-btn close">&#x2715;</span>
+            <span class="win-btn minimize">&#x2014;</span>
+            <span class="win-btn maximize">&#x25A1;</span>
+            <span class="term-title">root@pentest-guide:~/scanner</span>
+        </div>
+
+        <div class="terminal-screen" id="terminal-screen">
+            <div class="line" id="boot-line-1"><span class="prompt-gray">[</span><span class="prompt-green">  OK  </span><span class="prompt-gray">]</span> Starting Pentest Guide Generator v2.0</div>
+            <div class="line" id="boot-line-2"><span class="prompt-gray">[</span><span class="prompt-green">  OK  </span><span class="prompt-gray">]</span> Loading exploit modules...</div>
+            <div class="line" id="boot-line-3"><span class="prompt-gray">[</span><span class="prompt-green">  OK  </span><span class="prompt-gray">]</span> Initializing recon engine...</div>
+            <div class="line" id="boot-line-4"><span class="prompt-gray">[</span><span class="prompt-green">  OK  </span><span class="prompt-gray">]</span> All systems ready.</div>
+            <div class="line" id="boot-line-5">&nbsp;</div>
+            <div class="line" id="boot-line-6">
+                <span class="prompt-user">root@kali</span><span class="prompt-colon">:</span><span class="prompt-path">~</span><span class="prompt-dollar">#</span> <span class="prompt-blink">&#x2588;</span>
+            </div>
+
+            <div id="input-area" class="hidden">
+                <div class="line">
+                    <span class="prompt-user">root@kali</span><span class="prompt-colon">:</span><span class="prompt-path">~</span><span class="prompt-dollar">#</span>&nbsp;
+                    <span class="cmd-prefix">pentest-guide --target</span>
+                    <input type="text" id="target-input" class="term-input" placeholder="example.com" autocomplete="off" spellcheck="false" autofocus>
+                </div>
+                <div class="line">
+                    <span class="prompt-user">root@kali</span><span class="prompt-colon">:</span><span class="prompt-path">~</span><span class="prompt-dollar">#</span>&nbsp;
+                    <button id="generate-btn">[ EXECUTE ]</button>
+                    <span class="hint-text">Press Enter or click Execute</span>
+                </div>
+            </div>
+
+            <div id="loading-area" class="hidden">
+                <div class="line" id="load-l1"><span class="prompt-gray">[</span><span class="prompt-cyan"> .... </span><span class="prompt-gray">]</span> Initializing reconnaissance sequence...</div>
+                <div class="line loading-bar-line">
+                    <span class="prompt-gray">[</span>
+                    <span class="load-bar" id="load-bar"><span class="load-fill" id="load-fill"></span></span>
+                    <span class="prompt-gray">]</span>
+                    <span class="load-pct" id="load-pct">0%</span>
+                </div>
+                <div class="line" id="load-l2"><span class="prompt-gray">[</span><span class="prompt-cyan"> .... </span><span class="prompt-gray">]</span> <span id="load-status">Connecting to target...</span></div>
+            </div>
+
+            <div id="output-area" class="hidden">
+                <div class="line output-info">
+                    <span class="prompt-gray">[</span><span class="prompt-green">  OK  </span><span class="prompt-gray">]</span> Scan complete. Displaying results...
+                </div>
+                <div class="line">&nbsp;</div>
+                <pre id="guide-output" class="output-text"></pre>
+                <div class="line">&nbsp;</div>
+                <div class="line output-actions">
+                    <span class="prompt-user">root@kali</span><span class="prompt-colon">:</span><span class="prompt-path">~</span><span class="prompt-dollar">#</span>
+                    <button class="term-btn" id="copy-btn">[ COPY_TO_CLIPBOARD ]</button>
+                    <button class="term-btn" id="new-scan-btn">[ NEW_SCAN ]</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal-statusbar">
+            <span class="status-left">NORMAL</span>
+            <span class="status-center">pentest-guide --help for options</span>
+            <span class="status-right" id="status-time">00:00:00</span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="developer-info">
+        <p><span class="prompt-gray">[</span><span class="prompt-green"> DEV </span><span class="prompt-gray">]</span> Developer: <strong>Arkani</strong></p>
+        <ul>
+            <li><span class="prompt-gray">&#x25B6;</span> YouTube: <a href="https://youtube.com/@arkani659" target="_blank">@arkani659</a></li>
+            <li><span class="prompt-gray">&#x25B6;</span> Portfolio: <a href="https://ruushy.github.io/protfolio/" target="_blank">ruushy.github.io/protfolio/</a></li>
+            <li><span class="prompt-gray">&#x25B6;</span> Telegram: <a href="https://t.me/hacking_akhlaaqyin" target="_blank">hacking_akhlaaqyin</a></li>
+            <li><span class="prompt-gray">&#x25B6;</span> Discord: <a href="https://discord.gg/55GhmhcSY" target="_blank">Join Server</a></li>
+            <li><span class="prompt-gray">&#x25B6;</span> GitHub: <a href="https://github.com/Ruushy" target="_blank">Ruushy</a></li>
+            <li><span class="prompt-gray">&#x25B6;</span> Instagram: <a href="https://instagram.com/arkani659" target="_blank">@arkani659</a></li>
+        </ul>
+    </div>
+    <p class="footer-note"><span class="prompt-gray">[</span><span class="prompt-red"> ! </span><span class="prompt-gray">]</span> For authorized security testing and educational purposes only.</p>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
